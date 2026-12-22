@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "tiers.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["PlayerMixin", "TabMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

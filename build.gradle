@@ -1,0 +1,18 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20-SNAPSHOT'
+}
+version = '1.0.0'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+}
+
+processResources {
+    def repo = System.getenv('GITHUB_REPOSITORY') ?: 'name/repo'
+    inputs.property 'repo', repo
+    filesMatching('tiers-url.txt') { expand 'repo': repo }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
